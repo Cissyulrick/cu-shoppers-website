@@ -104,7 +104,7 @@ const server = http.createServer(async (req, res) => {
       return json(res, 200, { records: found, total: found.length });
     }
     if (url.pathname === '/api/clear' && req.method === 'POST') { if (!requireAdmin(req, res)) return; const db = loadStore(); db.records = []; saveStore(db); return json(res, 200, { ok: true }); }
-    const file = url.pathname === '/' ? path.join(ROOT, 'public', 'index.html') : path.join(ROOT, 'public', path.normalize(url.pathname).replace(/^[/\\]+/, ''));
+    const file = url.pathname === '/' ? path.join(ROOT, 'index.html') : path.join(ROOT, 'public', path.normalize(url.pathname).replace(/^[/\\]+/, ''));
     if (!file.startsWith(path.join(ROOT, 'public')) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end('Not found'); }
     res.writeHead(200, { 'Content-Type': mime[path.extname(file)] || 'application/octet-stream' }); fs.createReadStream(file).pipe(res);
   } catch (error) { json(res, 400, { error: error.message || 'Something went wrong.' }); }
