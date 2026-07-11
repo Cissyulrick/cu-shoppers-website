@@ -1,0 +1,9 @@
+{
+  "name": "company-search-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A searchable company data portal with administrator uploads.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
